@@ -1,1 +1,1 @@
-Welcome to the srcML wiki!
+Welcome to the srcML wiki! Please Visit the srcML website at http://www.srcml.org.
