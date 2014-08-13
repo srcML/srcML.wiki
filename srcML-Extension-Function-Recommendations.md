@@ -13,7 +13,7 @@ Please place the XPath within a category
 Classes, Objects, ADTs...
 ---
 <div>
-### TypeDefinitions()
+##### TypeDefinitions()
 <p>This would match all user defined type definitions structs, unions, classes, interfaces, annotations, enums and class enums.</p>
 
 XPath `src:class | src:union | src:enum | src:interface | src:struct`
