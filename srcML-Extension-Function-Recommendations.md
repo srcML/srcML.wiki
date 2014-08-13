@@ -14,4 +14,19 @@ Classes, Objects, ADTs...
 ---
 
 1. TypeDefinitions()
-2. This would match all user defined type definitions structs, unions, classes, interfaces, annotations, enums
+2. This would match all user defined type definitions structs, unions, classes, interfaces, annotations, enums and class enums.
+3. XPath `src:class | src:union | src:enum | src:interface | src:struct`
+
+
+1. DefaultCtors()
+2. Finds all possible default constructors including those with default parameters.
+3. `/src:constructor[src:parameter_list[not(src:param)] or (count(src:parameter_list/src:param) = count(src:parameter_list/src:param/src:decl/src:init))]`
+
+1. CopyCtors()
+2. Matches all Possible or copy constructors
+3. `//src:constructor[ (src:name | src:name/src:name[last()]) = (src:parameter_list/src:param[1]/src:decl/src:type/src:name | src:parameter_list/src:param[1]/src:decl/src:type/src:name[last()])] [( (count(src:parameter_list/src:param) - 1) = count(src:parameter_list/src:param/src:decl/src:init))]`
+
+
+1. SpecialFunctions()
+2. This would match all default, copy and move constructors, destructor, copy assignment and move assignment
+3. Not sure what the XPath would be off hand.
