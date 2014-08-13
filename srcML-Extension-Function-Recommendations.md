@@ -13,9 +13,10 @@ Please place the XPath within a category
 Classes, Objects, ADTs...
 ---
 
-1. TypeDefinitions()
-2. This would match all user defined type definitions structs, unions, classes, interfaces, annotations, enums and class enums.
-3. XPath `src:class | src:union | src:enum | src:interface | src:struct`
+**TypeDefinitions()**
+This would match all user defined type definitions structs, unions, classes, interfaces, annotations, enums and class enums.
+
+XPath `src:class | src:union | src:enum | src:interface | src:struct`
 
 
 1. DefaultCtors()
