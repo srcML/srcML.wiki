@@ -34,3 +34,41 @@ XPath`//src:constructor[ (src:name | src:name/src:name[last()]) = (src:parameter
 #### SpecialFunctions()
 <p>This would match all default, copy and move constructors, destructor, copy assignment and move assignment.</p>
 XPath pending
+
+<br/>
+
+## Inspection Functions
+<p>Complex XPaths which provide an AST-like functionality to assist with XPath evaluation.</p>
+
+----
+#### isStatic()
+Languages: C, C++, C#, Java
+
+Valid Tags:
+
+* src:decl_stmt
+* src:function_decl
+* src:function
+* src:event
+* src:property
+* src:class
+* src:struct
+* src:constructor
+* src:constructor_decl
+
+Expands to:`src:decl/src:type[src:specifier[.= 'static']] or src:type[src:specifier[.= 'static']] or src:specifier[.='static']`
+<p>Check for the occurrence of a static keyword as a specifier.</p>
+<br/>
+
+#### blockIsStatic()
+
+Languages: Java
+
+Valid Tags:
+
+* src:block
+
+Expands to: `parent::src:static`
+
+<p>checks to see if the current block has a parent that is a static element.</p>
+
