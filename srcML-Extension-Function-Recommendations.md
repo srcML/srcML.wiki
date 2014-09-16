@@ -934,9 +934,9 @@ Valid Tags:
 XPath:
 
 ```XPath
-(src:decl/src:type/src:specifier[.='auto'])
-    or
-    (src:type/src:specifier[.='auto'])
+src:decl/src:type/src:specifier[.='auto']
+  or
+src:type/src:specifier[.='auto']
 ```
 
 Checks to see if declaration has the auto specifier.
@@ -974,9 +974,7 @@ Valid Tags:
 XPath:
 
 ```XPath
-(src:decl/src:type/src:specifier[.='auto'])
-    or
-    (src:type/src:specifier[.='auto'])
+parent::src:extern
 ```
 
 Checks to see if declaration uses extern specifier.
