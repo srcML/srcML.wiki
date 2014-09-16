@@ -226,17 +226,19 @@ Languages: Java
 
 Valid Tags:
 
-* src:function
-* src:function_decl
+* src:decl_stmt
+* src:decl
 
 
 XPath:
 
 ```XPath
-src:type[src:specifier[.='synchronized']]
+src:decl/src:type/src:specifier[.='transient']
+  or
+src:type/src:specifier[.='transient']
 ```
 
-Checks for the use of the transient keyword as part of the type of a function or function_decl
+Checks for the use of the transient keyword as part of the type of a variable declaration or declaration statement.
 
 <br/>
 #### is_native()
@@ -246,7 +248,6 @@ Languages: C#,Java
 Valid Tags:
 
 * src:function_decl
-
 
 XPath:
 
