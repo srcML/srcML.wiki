@@ -1263,7 +1263,7 @@ Checks to see if a one of the given tags is a template or generic.
 <br/>
 
 
-#### is_generic() AND is_template()
+#### is_aligned()
 
 Languages: C++, C#, Java
 
