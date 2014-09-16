@@ -2,7 +2,7 @@
 
 The format of a recommendation should include the following items:
 
-1. **FunctionName** What should it's name in XPath be?
+1. **function_name** What should it's name in XPath be?
 2. **Description (Optional)** Used if this can't be expressed within XPath.
 3. **What does it match** What does this match?
 4. **XPath** The XPath that it's replacing.
@@ -13,25 +13,25 @@ Please place the XPath within a category
 Classes, Objects, ADTs...
 ---
 
-##### TypeDefinitions()
+##### type_definitions()
 <p>This would match all user defined type definitions structs, unions, classes, interfaces, annotations, enums and class enums.</p>
 XPath `src:class | src:union | src:enum | src:interface | src:struct`
 
 <br/>
 
-#### DefaultCtors()
+#### default_constructor()
 <p>Finds all possible default constructors including those with default parameters.</p>
 XPath`/src:constructor[src:parameter_list[not(src:param)] or (count(src:parameter_list/src:param) = count(src:parameter_list/src:param/src:decl/src:init))]`
 
 <br/>
 
-#### CopyCtors()
+#### copy_constructor()
 <p>Matches all Possible or copy constructors include those with default parameters.</p>
 XPath`//src:constructor[ (src:name | src:name/src:name[last()]) = (src:parameter_list/src:param[1]/src:decl/src:type/src:name | src:parameter_list/src:param[1]/src:decl/src:type/src:name[last()])] [( (count(src:parameter_list/src:param) - 1) = count(src:parameter_list/src:param/src:decl/src:init))]`
 
 <br/>
 
-#### SpecialFunctions()
+#### special_functions()
 <p>This would match all default, copy and move constructors, destructor, copy assignment and move assignment.</p>
 XPath pending
 
@@ -41,7 +41,7 @@ XPath pending
 <p>Complex XPaths which provide an AST-like functionality to assist with XPath evaluation.</p>
 
 ----
-#### isStatic()
+#### is_static()
 
 Languages: C,C++,C#,Java
 
@@ -67,7 +67,7 @@ src:decl/src:type/src:specifier[.= 'static'] or src:type/src:specifier[.= 'stati
 Check for the occurrence of a static keyword as a specifier.
 
 <br/>
-#### blockIsStatic()
+#### block_is_static()
 
 Languages: Java
 
@@ -85,7 +85,7 @@ parent::src:static
 checks to see if the current block has a parent that is a static element.
 
 <br/>
-#### isAbstract()
+#### is_abstract()
 
 Languages: C++,C#,Java
 
@@ -136,9 +136,9 @@ Checks the following circumstances: for C# and Java, searches for the abstract  
  * `(@type='interface' and not(src:annotation)` - C#, Java - Checks to see if the class is an interface (meaning that it's an abstract class) and making sure that the interface isn't the declaration of a java annotation.
 
 <br/>
-#### hasDefaultImpl()
+#### is_default()
 
-Languages: C++,Java
+Languages: C++
 
 Valid Tags:
 
@@ -154,10 +154,10 @@ XPath:
 
 ```
 
-Checks in java to see if function_decl has the default specifier as part of the type.        In C++ checks to see if a funciton_decl has = default as a default implementation.
+Checks in java to see if function_decl has the default specifier as part of the type.        In C++ checks to see if a function_decl has = default as a default implementation.
 
 <br/>
-#### hasDefaultPropertyValue()
+#### has_default_property_value()
 
 Languages: Java
 
@@ -175,9 +175,9 @@ src:default
 Checks for the use of the default keyword within java within a function declaration.
 
 <br/>
-#### isFinal()
+#### is_final()
 
-Languages: C#,Java
+Languages: C++,C#,Java
 
 Valid Tags:
 
@@ -196,16 +196,16 @@ XPath:
 
 ```
 
-Checks for the use of the final keyword within declaration, class, struct, funciton, function_decl, property or event.
+Checks for the use of the final keyword within declaration, class, struct, function, function_decl, property or event.
 
 <br/>
-#### isSynchronized()
+#### is_synchronized()
 
 Languages: Java
 
 Valid Tags:
 
-* src:funciton
+* src:function
 * src:function_decl
 
 
@@ -215,10 +215,10 @@ XPath:
 src:type[src:specifier[.='synchronized']]
 ```
 
-Checks for the use of the synchronized keyword as part of the type of a funciton or function_decl
+Checks for the use of the synchronized keyword as part of the type of a function or function_decl
 
 <br/>
-#### isTransient()
+#### is_transient()
 
 Languages: Java
 
@@ -237,7 +237,7 @@ src:type[src:specifier[.='synchronized']]
 Checks for the use of the transient keyword as part of the type of a function or function_decl
 
 <br/>
-#### isNative()
+#### is_native()
 
 Languages: C#,Java
 
@@ -255,7 +255,7 @@ src:type[src:specifier[.='native']] or src:type/src:attribute/src:expr/src:call/
 Checks for the use of the native keyword in java and in C# checks for the    use of pinvoke (use of DLLImport attributte).
 
 <br/>
-#### isPrivate()
+#### is_private()
 
 Languages: C++,C#,Java
 
@@ -270,13 +270,9 @@ Valid Tags:
 * src:decl_stmt
 * src:class
 * src:class_decl
-* (including
-* interface)
 * src:struct
 * src:struct_decl
 * src:enum
-* (enum
-* class)
 * src:property
 * src:event
 * src:using
@@ -325,12 +321,12 @@ or
 )
 ```
 
-Onyl applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
+Only applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
     is assumed to not be private.
     This will also match default private items.
 
 <br/>
-#### isProtected()
+#### is_protected()
 
 Languages: C++,C#,Java
 
@@ -400,12 +396,12 @@ XPath:
     )
 ```
 
-Onyl applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
+Only applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
     is assumed to not be protected.
     This will also match default protected items.
 
 <br/>
-#### isPublic()
+#### is_public()
 
 Languages: C++,C#,Java
 
@@ -420,13 +416,9 @@ Valid Tags:
 * src:decl_stmt
 * src:class
 * src:class_decl
-* (including
-* interface)
 * src:struct
 * src:struct_decl
 * src:enum
-* (enum
-* class)
 * src:property
 * src:event
 * src:using
@@ -488,12 +480,12 @@ XPath:
     )
 ```
 
-Onyl applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
+Only applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
     is assumed to not be public.
     This will also match default public items.
 
 <br/>
-#### isInternal()
+#### is_internal()
 
 Languages: C#
 
@@ -508,8 +500,6 @@ Valid Tags:
 * src:decl_stmt
 * src:class
 * src:class_decl
-* (including
-* interface)
 * src:struct
 * src:struct_decl
 * src:enum
@@ -565,12 +555,12 @@ XPath:
     )
 ```
 
-Onyl applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
+Only applies to class, struct (in c++, C# and Java), interfaces(C# and Java) and annotations (in Java) members.    Function and other declarations that do not occur within a something with an explicit or implicit scope specification
     is assumed to not be internal.
     This will also match default internal items within in C# and Java.
 
 <br/>
-#### isVolatile()
+#### is_volatile()
 
 Languages: C,C++,C#,Java
 
@@ -594,7 +584,7 @@ src:type/src:specifier[.='volatile'] or src:specifier[.='volatile'] or src:decl/
 
 
 <br/>
-#### isConst()
+#### is_const()
 
 Languages: C,C++,C#
 
@@ -618,7 +608,7 @@ src:type/src:specifier[.='const'] or src:specifier[.='const'] or src:decl/src:ty
 Checks to see if a type, variable declaration or function is const.
 
 <br/>
-#### isInline()
+#### is_inline()
 
 Languages: C,C++
 
@@ -638,7 +628,7 @@ src:type/src:specifier[.='inline'] or src:specifier[.='inline']
 Checks to see if a namespace or function is declared inline. Doesn't check to    see if a function is implicitly inline.
 
 <br/>
-#### isRestrict()
+#### is_restrict()
 
 Languages: C,C++
 
@@ -657,7 +647,7 @@ src:type/src:specifier[.='restrict'] or src:decl/src:type/src:specifier[.='restr
 Checks to see if variable is declared restrict.
 
 <br/>
-#### isRegister()
+#### is_register()
 
 Languages: C,C++
 
@@ -676,7 +666,7 @@ src:type/src:specifier[.='register'] or src:decl/src:type/src:specifier[.='regis
 Checks to see if variable is declared with register.
 
 <br/>
-#### isMutable()
+#### is_mutable()
 
 Languages: C,C++
 
@@ -696,27 +686,8 @@ src:type/src:specifier[.='mutable'] or src:decl/src:type/src:specifier[.='mutabl
 Checks to see if variable or lambda is declared mutable.
 
 <br/>
-#### isMutable()
 
-Languages: C,C++
-
-Valid Tags:
-
-* src:decl_stmt
-* src:decl
-* src:lambda
-
-
-XPath:
-
-```XPath
-src:type/src:specifier[.='mutable'] or src:decl/src:type/src:specifier[.='mutable'] or src:specifier[.='mutable']
-```
-
-Checks to see if variable or lambda is declared mutable.
-
-<br/>
-#### isThreadLocal()
+#### is_thread_local()
 
 Languages: C,C++
 
@@ -737,7 +708,7 @@ src:type/src:specifier[.='thread_local']    or src:type/src:specifier[.='_Thread
 Checks to see if variable is thread local.
 
 <br/>
-#### isConstExpr()
+#### is_constexpr()
 
 Languages: C++
 
@@ -753,10 +724,10 @@ XPath:
 src:type/src:specifier[.='constexpr']
 ```
 
-Checks to see if a function is a constexpr
+Checks to see if a function declared as a constexpr.
 
 <br/>
-#### isOverride()
+#### is_override()
 
 Languages: C++,C#,Java
 
@@ -777,7 +748,7 @@ src:specifier[.='override'] or src:type/src:specifier[.='override'] or src:type/
 Checks to see if a function specifies that it's an override. In java the Override annotation is searched for.
 
 <br/>
-#### isFriend()
+#### is_friend()
 
 Languages: C++
 
@@ -798,7 +769,7 @@ XPath:
 Checks to see something is a friend.
 
 <br/>
-#### CPPIsVirtual()
+#### cpp_is_virtual()
 
 Languages: C++
 
@@ -822,7 +793,7 @@ XPath:
 Checks for the virtual keyword, the override and final keywords if any of them are located    then the function is virtual.
 
 <br/>
-#### CSIsVirtual()
+#### cs_is_virtual()
 
 Languages: C#
 
@@ -863,13 +834,12 @@ XPath:
             (name()='class' and (./@type='interface'))
         ]
     )
-]\
 ```
 
 Checks to see something is virtual in C#.
 
 <br/>
-#### JavaIsVirtual()
+#### java_is_virtual()
 
 Languages: Java
 
@@ -888,7 +858,7 @@ not(src:type/src:specifier[.='final'])
 Checks to see something is virtual in Java.
 
 <br/>
-#### CPPIsOverridable()
+#### cpp_is_overridable()
 
 Languages: C++
 
@@ -914,7 +884,7 @@ XPath:
 Checks to see if a function or function declaration can be virtually overridden in a deriving class.
 
 <br/>
-#### CSIsOverridable()
+#### cs_is_overridable()
 
 Languages: C#
 
@@ -963,7 +933,7 @@ XPath:
 Checks to see if a function or function declaration can be virtually overridden in a deriving class.
 
 <br/>
-#### JavaIsOverridable()
+#### java_is_overridable()
 
 Languages: Java
 
@@ -984,7 +954,7 @@ not(src:type/src:specifier[.='final'])
 Checks to see if a function can be overridden in a deriving class.
 
 <br/>
-#### hasAutoSpecifier()
+#### has_auto_specifier()
 
 Languages: C++
 
@@ -1005,7 +975,7 @@ XPath:
 Checks to see if declaration has the auto specifier.
 
 <br/>
-#### blockIsExtern()
+#### block_is_extern()
 
 Languages: C++
 
@@ -1024,7 +994,7 @@ parent::src:extern
 Checks to see if a block declares everything as extern.
 
 <br/>
-#### hasLinkageSpecifier()
+#### has_linkage_specifier()
 
 Languages: C++
 
@@ -1045,7 +1015,7 @@ XPath:
 Checks to see if declaration uses extern specifier.
 
 <br/>
-#### isExtern()
+#### is_extern()
 
 Languages: C++,C#
 
@@ -1065,7 +1035,7 @@ XPath:
 Checks to see if a block is an extern block.
 
 <br/>
-#### hasDeducedType()
+#### has_deduced_type()
 
 Languages: C++,C#
 
@@ -1087,7 +1057,7 @@ src:type/src:name[.='auto'] or src:decl/src:type/src:name[.='auto'] or src:type/
 Checks to see if a function or declaration uses the auto(in C++) or var (in C#) type.
 
 <br/>
-#### functionIsDeleted()
+#### function_is_deleted()
 
 Languages: C++
 
@@ -1107,7 +1077,7 @@ src:specifier[.='delete']
 Checks to see if a function, constructor or destructor is specified with = delete.
 
 <br/>
-#### isExplicit()
+#### is_explicit()
 
 Languages: C++,C#
 
@@ -1128,7 +1098,7 @@ src:type/src:specifier[.='explicit'] or src:specifier[.='explicit']
 Checks to see if an explicit conversion operator or constructor explicit.
 
 <br/>
-#### isBitfield()
+#### is_bitfield()
 
 Languages: C++,C#,C,Java
 
@@ -1147,7 +1117,7 @@ XPath:
 Checks to see if a decl or decl_stmt is a bitfield declaration
 
 <br/>
-#### isMember()
+#### is_member()
 
 Languages: C++,C
 
@@ -1215,7 +1185,7 @@ Checks to see if the current item is a member of a class, union, struct or enum,
     src:destructor_decl,
 
 <br/>
-#### isPointer()
+#### is_pointer()
 
 Languages: C++,C#,C
 
