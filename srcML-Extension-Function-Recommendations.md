@@ -1410,7 +1410,7 @@ Checks to see if the reference specifier/modifier is used.
 
 #### is_rvalue_reference()
 
-Languages: C++, C#
+Languages: C++
 
 Valid Tags:
 
@@ -1429,6 +1429,26 @@ XPath:
     src:type/src:modifier[.='&&'] or 
     src:modifier[.='&&'] or
     src:expr/src:modifier[.='&&']
+)
+```
+<br/>
+
+#### is_noreturn()
+
+Languages: C, C++
+
+Valid Tags:
+
+ * src:function_decl
+ * src:function
+
+XPath:
+
+```XPath
+(
+    src:type/src:specifier[.='_Noreturn']
+      or
+    src:type/src:attribute/src:expr/src:name[.='noreturn']
 )
 ```
 <br/>
