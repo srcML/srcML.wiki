@@ -1369,7 +1369,7 @@ Checks if a type uses either the _Atomic keyword or a type that resembles std::a
 <br/>
 
 
-#### is_atomic()
+#### is_reference()
 
 Languages: C++, C#
 
@@ -1405,4 +1405,30 @@ or
 )
 ```
 Checks to see if the reference specifier/modifier is used. 
+<br/>
+
+
+#### is_rvalue_reference()
+
+Languages: C++, C#
+
+Valid Tags:
+
+ * src:decl
+ * src:decl_stmt
+ * src:type
+ * src:param
+ * src:argument
+
+
+XPath:
+
+```XPath
+(
+    src:decl/src:type/src:modifier[.='&&'] or
+    src:type/src:modifier[.='&&'] or 
+    src:modifier[.='&&'] or
+    src:expr/src:modifier[.='&&']
+)
+```
 <br/>
