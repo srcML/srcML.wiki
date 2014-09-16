@@ -1307,3 +1307,63 @@ XPath:
 ```
 Checks to see if noexcept was give if there is an empty throw exception specification.
 <br/>
+
+
+#### is_atomic()
+
+Languages: C++, C
+
+Valid Tags:
+
+ * src:decl
+ * src:decl_stmt
+ * src:type
+
+
+XPath:
+
+```XPath
+(
+    src:name[
+        src:name[.='std']/following-sibling::src:operator[.='::']/following-sibling::src:name[
+            src:name[.='atomic']/following-sibling::src:argument_list[@type='template'][count(src:argument) = 1]
+        ]
+    ]
+      or
+    src:name[
+        src:name[.='atomic']/following-sibling::src:argument_list[@type='template'][count(src:argument) = 1]
+    ]
+      or
+    src:type[
+        src:atomic
+          or 
+        src:name[
+            src:name[.='std']/following-sibling::src:operator[.='::']/following-sibling::src:name[
+                src:name[.='atomic']/following-sibling::src:argument_list[@type='template'][count(src:argument) = 1]
+            ]
+        ]
+        or
+        src:name[
+            src:name[.='atomic']/following-sibling::src:argument_list[@type='template'][count(src:argument) = 1]
+        ]
+    ]
+      or
+    src:atomic
+      or
+    src:decl/src:type[
+        src:atomic
+          or
+        src:name[
+            src:name[.='std']/following-sibling::src:operator[.='::']/following-sibling::src:name[
+                src:name[.='atomic']/following-sibling::src:argument_list[@type='template'][count(src:argument) = 1]
+            ]
+        ]
+        or
+        src:name[
+            src:name[.='atomic']/following-sibling::src:argument_list[@type='template'][count(src:argument) = 1]
+        ]
+    ]
+)
+```
+Checks if a type uses either the _Atomic keyword or a type that resembles std::atomic with or with out the namespace qualifier.
+<br/>
