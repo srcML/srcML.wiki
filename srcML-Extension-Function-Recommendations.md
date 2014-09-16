@@ -1177,3 +1177,31 @@ Checks to see if a type is a pointer type.
 
 If the tag provided is a function declaration it is checked to see if it's a function pointer.
 <br/>
+
+#### is_parameter_pack()
+
+Languages: C++
+
+Valid Tags:
+
+* src:type
+* src:decl
+* src:param
+* src:argument
+
+XPath:
+
+```XPath
+(name()='decl' and src:type/src:modifier[.='...']) or
+(name()='param' and
+    (
+        src:decl/src:type/src:modifier[.='...']
+          or
+      src:type/src:modifier[.='...']
+    )
+) or
+(name()='argument' and src:expr/src:modifier[.='...']) or
+(name()='type' and src:modifier[.='...'])
+```
+Is true for varargs and template parameter packs.
+<br/>
