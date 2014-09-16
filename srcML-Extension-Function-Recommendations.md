@@ -1261,3 +1261,31 @@ or
 ```
 Checks to see if a one of the given tags is a template or generic.
 <br/>
+
+
+#### is_generic() AND is_template()
+
+Languages: C++, C#, Java
+
+Valid Tags:
+
+ * src:function_decl
+ * src:function
+ * src:union
+ * src:union_decl
+ * src:class
+ * src:class_decl
+ * src:struct_decl
+ * src:struct
+ * src:type
+ * src:decl_stmt
+ * src:type
+
+
+XPath:
+
+```XPath
+(src:type/src:alignas or src:alignas or src:decl/src:type/src:alignas)
+```
+Checks if there is the alignment specification.
+<br/>
