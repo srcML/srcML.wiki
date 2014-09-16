@@ -1367,3 +1367,42 @@ XPath:
 ```
 Checks if a type uses either the _Atomic keyword or a type that resembles std::atomic with or with out the namespace qualifier.
 <br/>
+
+
+#### is_atomic()
+
+Languages: C++, C
+
+Valid Tags:
+
+ * src:decl
+ * src:decl_stmt
+ * src:type
+ * src:param
+ * src:argument
+
+
+XPath:
+
+```XPath
+(
+    ancestor::src:unit[@language='C#']
+    and
+    (
+        src:decl/src:type/src:specifier[.='ref'] or
+        src:type/src:specifier[.='ref'] or 
+        src:specifier[.='ref']
+    )
+)
+or
+(
+    ancestor::src:unit[@language='C++']
+      and
+    src:decl/src:type/src:modifier[.='&'] or
+    src:type/src:modifier[.='&'] or 
+    src:modifier[.='&'] or
+    src:expr/src:modifier[.='&']
+)
+```
+Checks to see if the reference specifier/modifier is used. 
+<br/>
