@@ -1205,3 +1205,59 @@ XPath:
 ```
 Is true for varargs and template parameter packs.
 <br/>
+
+
+#### is_generic() AND is_template()
+
+Languages: C++, C#, Java
+
+Valid Tags:
+
+ * src:using
+ * src:function_decl
+ * src:function
+ * src:union
+ * src:union_decl
+ * src:class
+ * src:class_decl
+ * src:struct_decl
+ * src:struct
+ * src:constructor
+ * src:constructor_decl
+
+XPath:
+
+```XPath
+(
+    ancestor::src:unit[@language='C#']
+    and
+    (
+        (name()='class' or name()='struct' or name()='function' or name()='function_decl')
+          and
+        (src:name[last()]/src:argument_list[@type='template'] or src:name/src:name[last()]/src:argument_list[@type='template'])
+    )
+)
+or
+(
+    ancestor::src:unit[@language='C++']
+      and
+    src:template
+
+)
+or
+(
+    ancestor::src:unit[@language='Java']
+      and
+    (
+        (
+            (name()='class') and (src:name[last()]/src:argument_list[@type='template'] or src:name/src:name[last()]/src:argument_list[@type='template'])
+        )
+        or
+        (
+            (name()='function' or name()='function_decl') and src:type/src:argument_list[@type='template']
+        )
+    )
+)
+```
+Checks to see if a one of the given tags is a template or generic.
+<br/>
