@@ -175,7 +175,9 @@ src:default
 Checks for the use of the default keyword within java within a function declaration.
 
 <br/>
-#### is_final()
+#### is_final() (Waiting on bug fix)
+
+
 
 Languages: C++,C#,Java
 
