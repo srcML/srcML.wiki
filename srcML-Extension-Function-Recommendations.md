@@ -175,9 +175,7 @@ src:default
 Checks for the use of the default keyword within java within a function declaration.
 
 <br/>
-#### is_final() (Waiting on bug fix)
-
-
+#### is_final()
 
 Languages: C++,C#,Java
 
@@ -188,19 +186,21 @@ Valid Tags:
 * src:class
 * src:struct
 * src:decl_stmt
-* src:property
-* src:event
-
 
 XPath:
 
 ```XPath
-
+src:specifier[.='final']
+  or
+src:decl[src:type[src:specifier[.='final']]]
+  or
+src:type[src:specifier[.='final']]
 ```
 
-Checks for the use of the final keyword within declaration, class, struct, function, function_decl, property or event.
-
+Checks for the use of the final keyword.
 <br/>
+
+
 #### is_synchronized()
 
 Languages: Java
