@@ -31,7 +31,7 @@ XPath`//src:constructor[ (src:name | src:name/src:name[last()]) = (src:parameter
 
 <br/>
 
-#### special_functions()
+#### special_methods()
 <p>This would match all default, copy and move constructors, destructor, copy assignment and move assignment.</p>
 XPath pending
 
@@ -858,35 +858,9 @@ not(src:type/src:specifier[.='final'])
 Checks to see something is virtual in Java.
 
 <br/>
-#### cpp_is_overridable()
+#### is_overridable()
 
-Languages: C++
-
-Valid Tags:
-
-* src:function
-* src:function_decl
-
-
-XPath:
-
-```XPath
-(
-        (src:type/src:specifier[.='virtual']) or
-        (src:specifier[.='override'])
-    )
-    and
-        not(src:specifier[.='final'])
-    and
-        not(ancestor::node()[name()='struct' or name()='class'][1][src:specifier[.='final']])
-```
-
-Checks to see if a function or function declaration can be virtually overridden in a deriving class.
-
-<br/>
-#### cs_is_overridable()
-
-Languages: C#
+Languages: C++, C#, Java
 
 Valid Tags:
 
@@ -895,11 +869,26 @@ Valid Tags:
 * src:event
 * src:property
 
-
 XPath:
 
 ```XPath
 (
+    ancestor::src:unit[@language='C++']
+    and 
+    (
+        (src:type/src:specifier[.='virtual']) or
+        (src:specifier[.='override'])
+    )
+    and
+        not(src:specifier[.='final'])
+    and
+        not(ancestor::node()[name()='struct' or name()='class'][1][src:specifier[.='final']])
+)
+or
+(
+    ancestor::src:unit[@language='C#']
+    and 
+    (
         (
             (src:type/src:specifier[.='virtual']) or
             (src:type/src:specifier[.='override']) or
@@ -928,30 +917,18 @@ XPath:
     )
     and
         not(ancestor::node()[name()='class' or name()='struct' or name()='unit'][1][src:specifier[.='sealed' or .='final']])
+)
+or
+(
+    ancestor::src:unit[@language='Java']
+    and
+    not(src:type/src:specifier[.='final'])
+    and 
+    not( ancestor::src:class/src:specifier[.='final'])
+)
 ```
 
 Checks to see if a function or function declaration can be virtually overridden in a deriving class.
-
-<br/>
-#### java_is_overridable()
-
-Languages: Java
-
-Valid Tags:
-
-* src:function
-* src:function_decl
-
-
-XPath:
-
-```XPath
-not(src:type/src:specifier[.='final'])
-      and 
-    not( ancestor:src:class/src:specifier[.='final'])
-```
-
-Checks to see if a function can be overridden in a deriving class.
 
 <br/>
 #### has_auto_specifier()
