@@ -26,7 +26,7 @@ XPath`/src:constructor[src:parameter_list[not(src:param)] or (count(src:paramete
 <br/>
 
 #### copy_constructor()
-<p>Matches all Possible or copy constructors include those with default parameters.</p>
+<p>Matches all possible or copy constructors include those with default parameters.</p>
 XPath`//src:constructor[ (src:name | src:name/src:name[last()]) = (src:parameter_list/src:param[1]/src:decl/src:type/src:name | src:parameter_list/src:param[1]/src:decl/src:type/src:name[last()])] [( (count(src:parameter_list/src:param) - 1) = count(src:parameter_list/src:param/src:decl/src:init))]`
 
 <br/>
