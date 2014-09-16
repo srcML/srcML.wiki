@@ -1195,14 +1195,20 @@ Valid Tags:
 * src:function_decl
 * src:decl
 * src:decl_stmt
-
+* src:param
+* src:argument
 
 XPath:
 
 ```XPath
-
+    (name()='decl' and src:type/src:modifier[.='*']) or
+    ((name()='decl_stmt' or name()='param')and src:decl/src:type/src:modifier[.='*']) or
+    (name()='argument' and src:expr/src:modifier[.='*']) or
+    ((name()='type' or name()='name')and src:modifier[.='*']) or
+    (name()='function_decl' and src:modifier[.='*'])
 ```
 
 Checks to see if a type is a pointer type.
 
+If the tag provided is a function declaration it is checked to see if it's a function pointer.
 <br/>
