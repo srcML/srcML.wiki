@@ -1265,7 +1265,7 @@ Checks to see if a one of the given tags is a template or generic.
 
 #### is_aligned()
 
-Languages: C++, C#, Java
+Languages: C, C++
 
 Valid Tags:
 
@@ -1288,4 +1288,22 @@ XPath:
 (src:type/src:alignas or src:alignas or src:decl/src:type/src:alignas)
 ```
 Checks if there is the alignment specification.
+<br/>
+
+#### is_noexcept()
+
+Languages: C++
+
+Valid Tags:
+
+ * src:function_decl
+ * src:function
+
+
+XPath:
+
+```XPath
+(src:noexcept or src:throw/src:argument_list[count(src:argument) = 0])
+```
+Checks to see if noexcept was give if there is an empty throw exception specification.
 <br/>
