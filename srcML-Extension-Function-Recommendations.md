@@ -1371,7 +1371,7 @@ Checks if a type uses either the _Atomic keyword or a type that resembles std::a
 
 #### is_atomic()
 
-Languages: C++, C
+Languages: C++, C#
 
 Valid Tags:
 
