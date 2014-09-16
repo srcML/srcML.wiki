@@ -151,7 +151,7 @@ Valid Tags:
 XPath:
 
 ```XPath
-
+src:specifier[.='default'] | src:type/src:specifier[.='default']
 ```
 
 Checks in java to see if function_decl has the default specifier as part of the type.        In C++ checks to see if a function_decl has = default as a default implementation.
