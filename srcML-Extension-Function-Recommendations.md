@@ -771,7 +771,7 @@ XPath:
 Checks to see something is a friend.
 
 <br/>
-#### cpp_is_virtual()
+#### is_virtual()
 
 Languages: C++
 
@@ -780,84 +780,71 @@ Valid Tags:
 * src:function
 * src:function_decl
 * src:destructor_decl
-
-
-XPath:
-
-```XPath
-[    (src:type/src:specifier[.='virtual']) or
-    (src:specifier[.='virtual']) or
-    (src:specifier[.='override']) or
-    (src:specifier[.='final'])
-]
-```
-
-Checks for the virtual keyword, the override and final keywords if any of them are located    then the function is virtual.
-
-<br/>
-#### cs_is_virtual()
-
-Languages: C#
-
-Valid Tags:
-
-* src:function
-* src:function_decl
 * src:event
 * src:property
 
-
 XPath:
 
 ```XPath
-(src:type/src:specifier[.='virtual']) or
-    (src:type/src:specifier[.='override']) or
-    (src:type/src:specifier[.='final']) or
-    (src:type/src:specifier[.='sealed']) or
-    (src:type/src:specifier[.='abstract'])
-    or
+(
+    ancestor::src:unit[@language='C++']
+        and
     (
-        ancestor::node()[name()='property' or name()='event' or name()='class' or name()='struct' or name()='unit'][1]
-        [
-            (
-                (name()='property' or name()='event') and
-                (
-                    (src:type/src:specifier[.='virtual']) or
-                    (src:type/src:specifier[.='override']) or
-                    (src:type/src:specifier[.='final']) or
-                    (src:type/src:specifier[.='sealed']) or
-                    (src:type/src:specifier[.='abstract'])
-                )
-                or(
-                    ancestor::node()[name()='class' or name()='struct' or name()='unit'][1][name()='class' and (./@type='interface')]
-                )
-            )
-            or
-            (name()='class' and (./@type='interface'))
-        ]
+        src:type/src:specifier[.='virtual'] or
+        src:specifier[.='virtual'] or
+        src:specifier[.='override'] or
+        src:specifier[.='final']
     )
+)
+or
+(
+    ancestor::src:unit[@language='C#']
+    and
+    (
+        (src:type/src:specifier[.='virtual'] or
+        src:type/src:specifier[.='override'] or
+        src:type/src:specifier[.='final'] or
+        src:type/src:specifier[.='sealed'] or
+        src:type/src:specifier[.='abstract'])
+        or
+        (
+            ancestor::node()[name()='property' or name()='event' or name()='class' or name()='struct' or name()='unit'][1]
+            [
+                (
+                    (name()='property' or name()='event')
+                    and
+                    (
+                        (src:type/src:specifier[.='virtual'] or
+                        src:type/src:specifier[.='override'] or
+                        src:type/src:specifier[.='final'] or
+                        src:type/src:specifier[.='sealed'] or
+                        src:type/src:specifier[.='abstract'])
+                    )
+                    or
+                    (
+                        ancestor::node()[name()='class' or name()='struct' or name()='unit'][1][name()='class' and (./@type='interface')]
+                    )
+                )
+                or
+                (name()='class' and (./@type='interface'))
+            ]
+        )
+    )
+)
+or
+(
+    ancestor::src:unit[@language='Java']
+    and
+    (
+        not(src:type/src:specifier[.='final'])
+        and
+        not(ancestor::src:class[1]/src:specifier[.='final'])
+    )
+)
 ```
 
-Checks to see something is virtual in C#.
+Check to see if a function is virtual (this doesn't include overridability in derived classes for C++ and C# but it does for java).
 
-<br/>
-#### java_is_virtual()
-
-Languages: Java
-
-Valid Tags:
-
-* src:function
-* src:function_decl
-
-
-XPath:
-
-```XPath
-not(src:type/src:specifier[.='final'])
-```
-
-Checks to see something is virtual in Java.
 
 <br/>
 #### is_overridable()
