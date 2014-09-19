@@ -204,28 +204,11 @@ Valid Tags
 
 
 
-####bool is_extern_c()
-
-Languages: C, C++
-
-Extension of current function.
-
-Valid Tags
-
-* function
-* function_decl
-* constructor
-* constructor_decl
-* destructor
-* destructor_decl
-
-
-
 ####bool is_in_extern_c_context()
 
 Languages: C, C++
 
-Checks to see if the declaration is within an extern "C" block.
+Checks to see if the declaration is within an extern "C" or extern "C" block.
 
 Valid Tags
 
@@ -307,44 +290,6 @@ Valid Tags
 
 
 
-####number param_count()
-
-Languages: C, C++, C#, Java
-
-
-
-Valid Tags
-
-* constructor
-* constructor_decl
-* function
-* function_decl
-* C++ template related only
-* template
-* union
-* union_decl
-* class
-* class_decl
-* struct
-* struct_decl
-
-
-
-####bool is_function_template_specialization ()
-
-Languages: C++
-
-difficult to implement
-
-Valid Tags
-
-* function
-* function_decl
-* constructor
-* constructor_decl
-
-
-
 ####bool is_volatile ()
 
 Languages: C, C++, C#, Java
@@ -354,32 +299,6 @@ for C++ add volatile qualifier check for functions and function declarations. ad
 Valid Tags
 
 * anything
-
-
-
-####bool is_copy_assignment_operator()
-
-Languages: C++
-
-
-
-Valid Tags
-
-* function
-* function_decl
-
-
-
-####bool is_move_assignment_operator()
-
-Languages: C++
-
-
-
-Valid Tags
-
-* function
-* function_decl
 
 
 
@@ -422,7 +341,7 @@ Valid Tags
 
 
 
-####node_set get_ref_qualifiers()
+####node_set ref_qualifiers()
 
 Languages: C++
 
@@ -435,7 +354,7 @@ Valid Tags
 
 
 
-####node_set get_return_type()
+####node_set return_type()
 
 Languages: C, C++, C#, Java
 
@@ -477,7 +396,7 @@ Valid Tags
 
 
 
-####bool return_is_empty()
+####bool is_empty_return()
 
 Languages: C, C++, C#, Java
 
@@ -529,25 +448,11 @@ Valid Tags
 
 
 
-####number return_count()
+####node_set returns()
 
 Languages: C, C++, C#, Java
 
-This avoids the searching of things which are not the current function but could contain a return such as a lambda, delegate or an anonymous class definition.
-
-Valid Tags
-
-* function
-* constructor
-* destructor
-
-
-
-####node_set get_returns()
-
-Languages: C, C++, C#, Java
-
-This avoids the searching of things which are not the current function but could contain a return such as a lambda, delegate or an anonymous class definition.
+Gets return statements that are children of the current block. This avoids the searching of things which are not the current function but could contain a return such as a lambda, delegate or an anonymous class definition.
 
 Valid Tags
 
@@ -575,7 +480,7 @@ Valid Tags
 
 
 
-####node_set get_throw_stmts()
+####node_set throw_stmts()
 
 Languages: C++, C#, Java
 
@@ -618,7 +523,7 @@ Valid Tags
 
 
 
-####number attribute_count() or number annotation_count()
+####bool has_attributes() OR bool has_annotations()
 
 Languages: C++, C#, Java
 
@@ -643,23 +548,37 @@ Valid Tags
 
 
 
-####bool is_delegate_decl()
+####node_set attributes() OR node_set annotations()
 
-Languages: C#
+Languages: C++, C#, Java
 
-Checks of the function declaration is a delegate type declaration.
+Searches for an attribute or annotation based on language and returns true if the current item has attributes or annotations. If this is used at the namespace, global
+        or block level, annotations and attribute definitions are returned.
 
 Valid Tags
 
+* Literally ANYTHING IN JAVA
+* C++ and C#
+* class
+* class_decl
+* struct
+* struct_decl
+* union
+* union_decl
+* function
 * function_decl
+* constructor
+* constructor_decl
+* destructor
+* destructor_decl
 
 
 
-####node_set get_parameters()
+####node_set parameters()
 
 Languages: C, C++, C#, Java
 
-Returns a set of parameters for a function, constructor 1
+Returns a set of parameters for a function, constructor, template etc.
 
 Valid Tags
 
@@ -680,6 +599,19 @@ Valid Tags
 
 
 
+####node_set arguments()
+
+Languages: C, C++, C#, Java
+
+Returns a set of arguments form a call or name.
+
+Valid Tags
+
+* name
+* call
+
+
+
 ####bool has_function_try()
 
 Languages: C++
@@ -695,7 +627,7 @@ Valid Tags
 
 
 
-####bool is_KNRC()
+####bool is_KnR_C()
 
 Languages: C
 
@@ -707,45 +639,11 @@ Valid Tags
 
 
 
-####bool is_member_specialization()
+####node_set templates() OR generics()
 
-Languages: C++
+Languages: C++,C#,Java
 
-Checks to see if a function declared outside of a class is a full specialization of the template that owns it.
-
-Valid Tags
-
-* function
-* function_decl
-* constructor
-* constructor_decl
-* destructor
-* destructor_decl
-
-
-
-####bool is_explicit_specialization ()
-
-Languages: C++
-
-Checks to see if the current item is a full specialization of a template this doesn't work for functions, or constructors.
-
-Valid Tags
-
-* union
-* union_decl
-* class
-* class_decl
-* struct
-* struct_decl
-
-
-
-####number template_count()
-
-Languages: C++
-
-Returns the number of times that the template keyword is used prior to a function or constructor or type declaration.
+Returns the templates associated with what this was called upon. In C# and Java this returns the argument listassoc
 
 Valid Tags
 
@@ -779,7 +677,7 @@ Valid Tags
 
 
 
-####node_set get_friends()
+####node_set friends()
 
 Languages: C++
 
@@ -809,7 +707,7 @@ Valid Tags
 
 
 
-####bool is_template_parameter_pack ()
+####bool is_template_parameter_pack()
 
 Languages: C++
 
@@ -872,19 +770,7 @@ Valid Tags
 
 
 
-####number enum_decl_count()
-
-Languages: C, C++, C#, Java
-
-returns the number of enum values.
-
-Valid Tags
-
-* enum
-
-
-
-####node_set get_enum_decls()
+####node_set enum_decls()
 
 Languages: C, C++, C#, Java
 
@@ -937,7 +823,7 @@ Valid Tags
 
 Languages: C#, Java
 
-This works on generic parameters, types and methods. It simply checks to see if there are any constraints on any of the generic arguments.
+This works on generic parameters, types and methods. It simply checks to see if there are any constraints on any of the generic arguments. In C# this doesn't work on individual parameters.
 
 Valid Tags
 
@@ -966,11 +852,35 @@ Valid Tags
 
 
 
+####bool is_unbound()
+
+Languages: Java
+
+Checks to see if a generic parameter is unbound.
+
+Valid Tags
+
+* argument
+
+
+
 ####bool is_upper_bound()
 
 Languages: java
 
-checks for an upper bound generic parameter (Not sure if I can actually do this but I'm gonna try)
+checks for an upper bound generic parameter.
+
+Valid Tags
+
+* argument
+
+
+
+####bool is_wildcard()
+
+Languages: java
+
+checks to see if the argument is a wildcard.
 
 Valid Tags
 
@@ -982,7 +892,7 @@ Valid Tags
 
 Languages: java
 
-checks for a lower bound on a generic parameter (Not sure if I can actually do this but I'm gonna try)
+checks for a lower bound on a generic parameter.
 
 Valid Tags
 
@@ -1027,7 +937,7 @@ Valid Tags
 
 Languages: C++
 
-Checks to see if a class template is a partial specialization
+Checks to see if a class template is a partial specialization. This is done by checking for a template arguments and a template within the name of the class, struct or union.
 
 Valid Tags
 
@@ -1056,11 +966,17 @@ Valid Tags
 
 Languages: C, C++, C#
 
-Checks to see if specified type is a partial type in C#, or a declaration in C++ or C
+Checks to see if specified type is a partial type in C#, or a declaration in C++ or C. This function DOES NOT search for declaration definition pairs.
 
 Valid Tags
 
 * enum
+* class
+* class_decl
+* struct
+* struct_decl
+* union
+* union_decl
 
 
 
@@ -1068,7 +984,7 @@ Valid Tags
 
 Languages: C++
 
-Checks if an enum is an enum class.
+Checks if an enum is an enum class or declared within a class, struct or union.
 
 Valid Tags
 
@@ -1076,7 +992,7 @@ Valid Tags
 
 
 
-####bool is_access_decl()
+####bool is_using_access_decl()
 
 Languages: C++
 
@@ -1104,7 +1020,7 @@ Valid Tags
 
 Languages: C++
 
-Checks to see if using is using a namespace.
+Checks to see if using contains namespace (e.x. using namespace std;).
 
 Valid Tags
 
@@ -1124,35 +1040,11 @@ Valid Tags
 
 
 
-####bool is_move_constructor()
+####node_set initializers()
 
-Languages: C++
+Languages: C++, C#
 
-Checks to see if the constructor could be a move constructor.
-
-Valid Tags
-
-* constructor
-
-
-
-####bool is_copy_constructor()
-
-Languages: C++
-
-Checks to see if the constructor could be a copy constructor
-
-Valid Tags
-
-* constructor
-
-
-
-####bool is_default_constructor()
-
-Languages: C++
-
-Checks to see if the constructor could be a default constructor.
+Returns all initializers from within the member_list.
 
 Valid Tags
 
@@ -1164,11 +1056,17 @@ Valid Tags
 
 Languages: C++
 
-Checks to see if the constructor could be used for conversion with the assignment operator.
+
+            Checks to see if the constructor could be used for conversion with the assignment operator.
+            The following is used to determine if a constructor could be used as a conversion
+            constructor: It can not be explicit and it must have at min_number_of_arguments that's
+            either zero or one and if it has a minimum of zero then it must have at least one parameter.
+        
 
 Valid Tags
 
 * constructor
+* constructor_decl
 
 
 
@@ -1176,7 +1074,7 @@ Valid Tags
 
 Languages: C, C++
 
-Checks to see if a variable declaration has local storage specified.
+Checks to see if a variable declaration is not static and not extern.
 
 Valid Tags
 
@@ -1237,19 +1135,7 @@ Valid Tags
 
 
 
-####bool is_static_data_member ()
-
-Languages: C, C++, C#, Java
-
-Checks any variable declaration to see if it's static and declared within a type.
-
-Valid Tags
-
-* decl_stmt
-
-
-
-####node_set get_owning_function()
+####node_set owning_function()
 
 Languages: C, C++, C#, Java
 
@@ -1462,11 +1348,24 @@ Valid Tags
 
 
 
-####node_set get_capture_variable_names()
+####node_set capture_variable_names()
 
 Languages: C++
 
 Returns the names of all variables captured using the capture list.
+
+Valid Tags
+
+* lambda
+* capture
+
+
+
+####node_set captures()
+
+Languages: C++
+
+Returns the names of all arguments within a capture.
 
 Valid Tags
 
@@ -1528,7 +1427,7 @@ Valid Tags
 
 
 
-####node_set get_caught_exception_parameter()
+####node_set caught_exception_parameter()
 
 Languages: C++, C#, Java
 
@@ -1568,7 +1467,7 @@ Valid Tags
 
 
 
-####node_set get_condition()
+####node_set condition()
 
 Languages: C, C++, C#, Java
 
@@ -1586,7 +1485,7 @@ Valid Tags
 
 
 
-####bool contains_indexing_expr()
+####bool has_indexing_expr()
 
 Languages: C, C++, C#, Java
 
@@ -1607,7 +1506,7 @@ Valid Tags
 
 
 
-####node_set get_indexing_expr()
+####node_set indexing_expr()
 
 Languages: C, C++, C#, Java
 
@@ -1660,7 +1559,7 @@ Valid Tags
 
 
 
-####node_set get_function_call_name()
+####node_set function_call_name()
 
 Languages: C, C++, C#, Java
 
@@ -1696,7 +1595,7 @@ Valid Tags
 
 
 
-####node_set get_true_expr()
+####node_set true_expr()
 
 Languages: C, C++, C#, Java
 
@@ -1710,7 +1609,7 @@ Valid Tags
 
 
 
-####node_set get_false_expr()
+####node_set false_expr()
 
 Languages: C, C++, C#, Java
 
@@ -1917,7 +1816,7 @@ Valid Tags
 
 
 
-####string get_char_type()
+####string char_type()
 
 Languages: C, C++, C#, Java
 
@@ -1959,19 +1858,20 @@ Valid Tags
 
 
 
-####number case_count()
+####number cases()
 
 Languages: C, C++, C#, Java
 
-Counts the number of case labels in a switch.
+Returns all the cases from a switch statement or block.
 
 Valid Tags
 
 * switch
+* block
 
 
 
-####node_set get_case_labels()
+####node_set case_labels()
 
 Languages: C, C++, C#, Java
 
@@ -1980,6 +1880,7 @@ Returns a node_set that has all case labels.
 Valid Tags
 
 * switch
+* block
 
 
 
@@ -2142,7 +2043,7 @@ Valid Tags
 
 
 
-####bool get_type_definitions()
+####bool type_definitions()
 
 Languages: C, C++, C#, Java
 
@@ -2242,7 +2143,7 @@ Valid Tags
 
 Languages: C#
 
-Simple inspection tools for inspecting type declarations
+Simple inspection tools for inspecting type declarations. Also works on function_decl to see if that function_decl is a delegate type..
 
 Valid Tags
 
@@ -2438,27 +2339,4 @@ Valid Tags
 * union
 * namespace
 
-
-
-####bool comment_is_formatted()
-
-Languages: C, C++, C#, Java
-
-Checks if the comment has formatting
-
-Valid Tags
-
-* comment
-
-
-
-####node_set comment_describes()
-
-Languages: C, C++, C#, Java
-
-Try and get what the comment describes by looking for the next relevant element (locating the relevant or described element uses a heuristic to determine if something is being described based on the following tag, this may return more then one tiem if apears to document multiple things).
-
-Valid Tags
-
-* Comment
 
