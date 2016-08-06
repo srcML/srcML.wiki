@@ -1,7 +1,7 @@
 The virtual machines are hosted on `srcml@eames.sdml.cs.kent.edu`. They are used for creating and testing installers on the supported platforms, as well as running nightly CDash tests. The nightly tests run from approximately 12AM-5AM, so during this time please do not suspend the VMs or modify the state of the srcML repository on them.
 
 
-### Properties and Library Versions
+## Properties and Library Versions
 Sometimes tests fail only on certain platforms, which makes for difficult debugging. Below is a table of important properties and versions of libraries used to narrow down these platform-specific (or virtual-machine-specific) problems. 
 
 | VM | 32 or 64 bit | host name | boost version | libcurl version | libarchive version |
@@ -27,7 +27,7 @@ Sometimes tests fail only on certain platforms, which makes for difficult debugg
 | Ubuntu 16.04 Build | 64 | ubuntu16build64 | 1.61.0  | 7.47.0 | |
 
 
-### How to start, use, and suspend
+## How to start, use, and suspend
 The VMs use Parallels and so can be accessed using the command `prlctl`. This document describes all the commands needed to work with the VMs, but you can read about `prlctl` in much more detail from the pdf of the [reference manual](http://download.parallels.com/desktop/v9/ga/docs/en_US/Parallels%20Command%20Line%20Reference%20Guide.pdf).
 
 List all of the VMs with the command `prlctl list --all`, which will show the following information:
@@ -57,7 +57,7 @@ Once a machine has been started, you can ssh into it as root. A password isn't r
 
 `ssh root@fedora20build64`
 
-The naming convention for the host name is, in all lower-case letters, the linux distribution first (omitting the name "Linux"), the version, whether it is a build or test machine, and optionally "64" if it is a 64-bit machine. The host name for each machine is given in the properties and library versions table.
+The naming convention for the host name is, in all lower-case letters, the linux distribution first (omitting the name "Linux"), the version, whether it is a build or test machine, and optionally "64" if it is a 64-bit machine. The host name for each machine is given in the properties and library versions table. See the troubleshooting section if you can't ssh using a valid host name. 
 
 Now you're logged into the VM. Woohoo! Let's all have a piece of cross-platform integration cake :cake:. On all of the machines, the source code repository is located in `/srcML`, and the build directory is located in `/ci-build`. When running make, try to keep the maximum threads at a limit of 2 (`make -j2`). Note that the `/srcML` repository is cleaned and updated nightly, so **any changes made that are not pushed to the main repository will be lost every night**. 
 
@@ -68,7 +68,7 @@ Once finished, `exit` from the virtual machine, and don't forget to suspend it u
 Finally, now all VMs are suspended, `exit` from `srcml@eames.sdml.cs.kent.edu`.
 
 
-### Executing on multiple or all VMs consecutively
+## Executing on multiple or all VMs consecutively
 
 There's a convenient script for starting or suspending all or some of the virtual machines, as well as for executing a command on all or some of them. It uses string matching to determine which machines it should work on, but if nothing is specified, it will consecutively run through every virtual machine.
 
@@ -88,3 +88,7 @@ The script to execute a command on the machines is `/srcML/virtual_machines/ssha
 Since these scripts are from the srcML repository on `srcml@eames.sdml.cs.kent.edu`, if you notice they are out of date or not working, try a `git pull` to get the latest version. There are more examples of how to use these scripts in the `/srcML/virtual_machines` directory, especially the scripts `build_srcML`, `cli_srcML`, `copy_all`, `test_srcML`, and `update_vms`. 
 
 
+## Troubleshooting
+
+
+**I ran `ssh root@vmHostName` and it still won't connect, even though `prlctl` says the VM is running.** Occasionally the IP address of the VM will change and this happens. The host names with their respective IP addresses are in `/Uers/srcml/.ssh/config` on eames and can be updated with the new IP address. So the next question becomes, how to get the new IP address if you can't ssh into the VM? On your local machine, run the command `open vnc://eames.sdml.cs.kent.edu`. This will open up the GUI desktop for eames. Log in with the credentials for the srcml user account. From here, you can access the Parallels Desktop GUI which has the VM running. Open the terminal for the VM through the Parallels Desktop GUI and execute `ifconfig` to get the IP address. Copy it and replace the IP address given in `/Uers/srcml/.ssh/config` on eames for that VM. Exit screen sharing, ssh back into eames, and try again. 
