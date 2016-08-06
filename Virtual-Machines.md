@@ -6,24 +6,24 @@ Sometimes tests fail only on certain platforms, which makes for difficult debugg
 
 | VM | 32 or 64 bit | host name | boost version | libcurl version | libarchive version |
 | ---- | ---- | ---- | --- | --- | --- |
-| Fedora 20 Build | 64 | fedora20build64 | 1.54.0 | | |
-| Fedora 20 Build | 32 | fedora20build | 1.55.0 | 7.32.0 | |
+| Fedora 20 Build | 64 | fedora20build64 | 1.54.0 | | 3.1.2 |
+| Fedora 20 Build | 32 | fedora20build | 1.55.0 | 7.32.0 | 3.1.2 |
 | Fedora 21 Build | 64 | fedora21build64 | | | |
 | Fedora 21 Build | 32 | fedora21build | | 7.32.0 | |
-| Mint 13 Build | 64 | mint13build64 | 1.55.0 | 7.22.0 | |
-| Mint 13 Build | 32 | mint13build | 1.55.0 | 7.22.0 | |
+| Mint 13 Build | 64 | mint13build64 | 1.55.0 | 7.22.0 | 3.0.3 |
+| Mint 13 Build | 32 | mint13build | 1.55.0 | 7.22.0 | 3.0.3 |
 | Mint 17 Build | 64 | mint17build64 | 1.55.0 | 7.35.0 | |
-| Mint 17 Build | 32 | mint17build | 1.55.0 | 7.35.0 | |
-| Mint 17.1 Build | 64 | mint171build64 | 1.57.0 | 7.35.0 | |
-| Mint 17.1 Build | 32 | mint171build | 1.57.0 | 7.35.0 | |
-| OpenSUSE 13.1 Build | 64 | suse13build64 | 1.55.0 | 7.42.1 | |
-| OpenSUSE 13.1 Build | 32 | suse13build | 1.55.0 | 7.42.1 | |
-| OpenSUSE 13.2 Build | 64 | suse132build64 | 1.57.0 | 7.42.1 | |
-| OpenSUSE 13.2 Build | 32 | suse132build32 | 1.57.0 | 7.42.1 | |
-| Ubuntu 12.04 Build | 64 | ubuntu12build64 | 1.55.0 | 7.22.0 | |
-| Ubuntu 12.04 Build | 32 | ubuntu12build | 1.55.0 | 7.22.0 | |
-| Ubuntu 14.04 Build | 64 | ubuntu14build64 | 1.55.0 | 7.35.0 | |
-| Ubuntu 14.04 Build | 32 | ubuntu14build | 1.55.0  | 7.35.0 | |
+| Mint 17 Build | 32 | mint17build | 1.55.0 | 7.35.0 | 3.1.2 |
+| Mint 17.1 Build | 64 | mint171build64 | 1.57.0 | 7.35.0 | 3.1.2 |
+| Mint 17.1 Build | 32 | mint171build | 1.57.0 | 7.35.0 | 3.1.2 |
+| OpenSUSE 13.1 Build | 64 | suse13build64 | 1.55.0 | 7.42.1 | 3.1.2 |
+| OpenSUSE 13.1 Build | 32 | suse13build | 1.55.0 | 7.42.1 | 3.1.2 |
+| OpenSUSE 13.2 Build | 64 | suse132build64 | 1.57.0 | 7.42.1 | 3.1.2 |
+| OpenSUSE 13.2 Build | 32 | suse132build32 | 1.57.0 | 7.42.1 | 3.1.2 |
+| Ubuntu 12.04 Build | 64 | ubuntu12build64 | 1.55.0 | 7.22.0 | 3.0.3 |
+| Ubuntu 12.04 Build | 32 | ubuntu12build | 1.55.0 | 7.22.0 | 3.0.3 |
+| Ubuntu 14.04 Build | 64 | ubuntu14build64 | 1.55.0 | 7.35.0 | 3.1.2 |
+| Ubuntu 14.04 Build | 32 | ubuntu14build | 1.55.0  | 7.35.0 | 3.1.2 |
 | Ubuntu 16.04 Build | 64 | ubuntu16build64 | 1.61.0  | 7.47.0 | |
 
 
