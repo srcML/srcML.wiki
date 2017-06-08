@@ -33,10 +33,9 @@ Note for the following scenarios you will want to provide the srcML code that wi
 
 ## Scenario
 
-Say you want to run srcml on a 
+Say you want to run srcml on the text "a;"
+
 ```bash
-# Need the srcML Docker repository
-git clone https://github.com/srcML/Docker.git
 # Move to the docker compose build file
 cd Docker/compose/build
 # Bring up the container
