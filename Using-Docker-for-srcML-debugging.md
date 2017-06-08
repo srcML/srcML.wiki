@@ -102,4 +102,6 @@ make -j install
 ```bash
 cd /srcML
 # edit away
+cd /ci-build
+make -j install
 ```
