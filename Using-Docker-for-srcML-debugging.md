@@ -76,7 +76,7 @@ docker-compose up
 
 ## Scenario: Run srcML on an o.s.
 
-See above for how to be a shell into the o.s. of your choice
+See above for how to get a bash shell into the o.s. of your choice
 
 * Run srcML on text:
 
