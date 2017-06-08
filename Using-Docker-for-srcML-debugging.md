@@ -35,9 +35,9 @@ Inside of the container, the following directories are srcML specific:
 
 * /srcML - The code that is being built
 * /srcMLsrc - A volume that is shared with your /srcML directory on your local machine
-* /ci-build - Where the build for srcML takes place
+* /srcML-build - Where the build for srcML takes place
 
-Note: /ci-build is changing to /srcML-build. Also, once we remove the in-src build from the ANTLR *.g files, there will only be /srcML and /srcMLsrc will go away.
+Note: Once we remove the in-src build from the ANTLR *.g files, there will only be /srcML and /srcMLsrc will go away.
 
 ## Scenario: Build srcML on an o.s.
 
@@ -93,7 +93,7 @@ srcml /usr/include
 * Rebuild srcML
 
 ```bash
-cd /ci-build
+cd /srcML-build
 make -j install
 ```
 
@@ -102,7 +102,7 @@ make -j install
 ```bash
 cd /srcML
 # edit away
-cd /ci-build
+cd /srcML-build
 make -j install
 ```
 
