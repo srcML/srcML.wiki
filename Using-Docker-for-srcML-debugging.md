@@ -33,18 +33,41 @@ Note for the following scenarios you will want to provide the srcML code that wi
 
 ## Scenario
 
-Say you want to run srcml on the text "a;"
+Say you want to run srcml on the text "a;".
+
+* Move to the docker compose build file
+```bash
+cd Docker/compose/build
+```
+
+* Bring up the container with the o.s. that you want. Note: tab completion is your friend
 
 ```bash
-# Move to the docker compose build file
-cd Docker/compose/build
-# Bring up the container
-# Note: tab completion is your friend
 docker-compose up ubuntu_16.04_x86_64
-# ... Wait for it to build. You know when it is done when you see:
-# ...     -- Removed runtime path from "/usr/local/bin/srcml"
-# Run a bash shell in that container
+```
+
+Wait for it to build. You know when it is done when you see:
+
+```bash
+-- Removed runtime path from "/usr/local/bin/srcml"
+```
+
+Then, you can run a bash shell in that container. Again, tab completion is your friend.
+
+```bash
 docker exec -it build_ubuntu_16.04_x86_64_1 /bin/bash
-# Run srcML  on the /usr/include directory (which has the symbolic link to the parent)
+```
+
+Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (conjecture: if you only have 1 of that container running)
+
+* Now you can run srcML on text in that o.s.
+
+```bash
+srcml --text="a;" --language=C++
+```
+
+You can also run srcml on a file local to that container. E.g., run srcML  on the /usr/include directory
+
+```bash
 srcml /usr/include
 ```
