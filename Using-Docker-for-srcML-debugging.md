@@ -52,19 +52,27 @@ cd compose/build
 docker-compose up ubuntu_16.04_x86_64
 ```
 
-Wait for it to build. You know when it is done when you see:
+* Wait for it to build. You know when it is done when you see:
 
 ```bash
 -- Removed runtime path from "/usr/local/bin/srcml"
 ```
 
-Then, you can run a bash shell in that container. Again, tab completion is your friend.
+* Run a bash shell in that container. Again, tab completion is your friend.
 
 ```bash
 docker exec -it build_ubuntu_16.04_x86_64_1 /bin/bash
 ```
 
 Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (conjecture: if you only have 1 of that container running)
+
+## Scenario: Build srcML for all o.s.'s
+
+Do as for an individual o.s. above, but use
+
+```bash
+docker-compose up
+```
 
 ## Scenario: Run srcML on an o.s.
 
