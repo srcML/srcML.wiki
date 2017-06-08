@@ -1,6 +1,6 @@
 Docker can be used to debug srcML on any linux platform from a Mac, Windows, or another Linux platform.
 
-## Initial setup
+## Docker setup
 
 You will need to install Docker. From [Docker.com](https://www.docker.com) get the [Docker Community Edition](https://www.docker.com/community-edition) for your platform, and install.
 
@@ -12,11 +12,28 @@ Bash completion is highly recommended. For macOS, follow these [directions](http
 
 Basic tools are:
 
-* docker - One for each platform and use. Build Docker images, run and shell into Docker containers
-* docker-compose - 
+* docker - Based on ```Dockerfile```, one for each platform and use. Build Docker images, run and shell into Docker containers
+* docker-compose - Based on ```docker-compose.yml``` files. Allows you more easily manage containers created for specific purposes
 
-In general, you will want to use the 
+## srcML Docker setup
 
+Need the srcML Docker repository:
+
+```bash
+git clone https://github.com/srcML/Docker.git
+```
+
+All of the following scenarios are based on starting in the root directory of the Docker working copy, e.g.,
+
+```bash
+cd Docker
+```
+
+Note for the following scenarios you will want to provide the srcML code that will be used. To do so, make sure you have a srcML source-code directory at the same filesystem level as the srcML Docker git repository directory, e.g., ```~/Docker``` and ```~/srcML```
+
+## Scenario
+
+Say you want to run srcml on a 
 ```bash
 # Need the srcML Docker repository
 git clone https://github.com/srcML/Docker.git
