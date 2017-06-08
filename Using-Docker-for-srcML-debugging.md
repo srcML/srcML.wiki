@@ -41,7 +41,7 @@ Note: Once we remove the in-src build from the ANTLR *.g files, there will only 
 
 ## Scenario: Build srcML on an o.s.
 
-* Move to the docker compose build file
+* Move to the directory of the docker compose build file
 ```bash
 cd compose/build
 ```
