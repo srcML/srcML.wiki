@@ -105,3 +105,21 @@ cd /srcML
 cd /ci-build
 make -j install
 ```
+
+## ```image``` vs ```build```
+
+The docker-compose.yml files set up containers. These containers are based on o.s. images. There are two ways to refer to the image:
+
+The preliminary ones are based on the Dockerfile in the git repository, and have to be built on your machine:
+
+```
+build: ../../ubuntu/17.10/64bit/base
+````
+
+Eventually we will have standard images at [hub.docker.com](https://hub.docker.com/u/srcml/). These are referred to as:
+
+```
+image: srcml/base_ubuntu_17.10_x86_64
+```
+
+
