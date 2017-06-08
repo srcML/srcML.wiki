@@ -64,7 +64,7 @@ docker-compose up ubuntu_16.04_x86_64
 docker exec -it build_ubuntu_16.04_x86_64_1 /bin/bash
 ```
 
-Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (conjecture: if you only have 1 of that container running)
+Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (if you only have 1 of that container running)
 
 ## Scenario: Build srcML for all o.s.'s
 
