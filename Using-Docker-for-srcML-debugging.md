@@ -119,7 +119,7 @@ build: ../../ubuntu/17.10/64bit/base
 Eventually we will have standard images at [hub.docker.com](https://hub.docker.com/u/srcml/). These are referred to as:
 
 ```
-image: srcml/base_ubuntu_17.10_x86_64
+image: srcml/ubuntu_x86_64_base:17.10
 ```
 
 
