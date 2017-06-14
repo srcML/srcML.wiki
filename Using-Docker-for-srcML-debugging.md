@@ -20,13 +20,13 @@ Basic tools are:
 Need the srcML Docker repository:
 
 ```bash
-git clone https://github.com/srcML/Docker.git
+git clone https://github.com/srcML/DockerImages.git
 ```
 
-All of the following scenarios are based on starting in the root directory of the Docker working copy, e.g.,
+All of the following scenarios are based on starting in the root directory of the DockerImages working copy, e.g.,
 
 ```bash
-cd Docker
+cd DockerImages
 ```
 
 These scenarios are based on the ```build``` Dockerfile and docker-compose.yml files. For these, you will need to provide the srcML code that will be built. To do so, make sure you have a srcML source-code directory at the same filesystem level as the srcML Docker git repository directory, e.g., ```~/Docker``` and ```~/srcML```
