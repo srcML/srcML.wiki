@@ -33,11 +33,10 @@ These scenarios are based on the ```build``` Dockerfile and docker-compose.yml f
 
 Inside of the container, the following directories are srcML specific:
 
-* /srcML - The code that is being built
-* /srcMLsrc - A volume that is shared with your /srcML directory on your local machine
+* /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your home machine
 * /srcML-build - Where the build for srcML takes place
 
-Note: Once we remove the in-src build from the ANTLR *.g files, there will only be /srcML and /srcMLsrc will go away.
+Note: Older versions of develop did an in-source build from the ANTLR *.g files, and the /srcML directory was not automatically updated as you changed source on your own machine.
 
 ## Scenario: Build srcML on an o.s.
 
@@ -121,5 +120,4 @@ Eventually we will have standard images at [hub.docker.com](https://hub.docker.c
 ```
 image: srcml/ubuntu_x86_64_base:17.10
 ```
-
 
