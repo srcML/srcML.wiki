@@ -29,11 +29,11 @@ All of the following scenarios are based on starting in the root directory of th
 cd DockerImages
 ```
 
-These scenarios are based on the ```build``` Dockerfile and docker-compose.yml files. For these, you will need to provide the srcML code that will be built. To do so, make sure you have a srcML source-code directory at the same filesystem level as the srcML Docker git repository directory, e.g., ```~/Docker``` and ```~/srcML```
+These scenarios are based on the ```build``` Dockerfile and docker-compose.yml files. For these, you will need to provide the srcML code that will be built. By default, it looks for a ```~/srcML``` directory for the source code.
 
 Inside of the container, the following directories are srcML specific:
 
-* /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your home machine
+* /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your home machine. Local changes you make in ~/srcML will be reflected in the docker container
 * /srcML-build - Where the build for srcML takes place
 
 Note: Older versions of develop did an in-source build from the ANTLR *.g files, and the /srcML directory was not automatically updated as you changed source on your own machine.
@@ -63,7 +63,7 @@ docker-compose up ubuntu_16.04_x86_64
 docker exec -it build_ubuntu_16.04_x86_64_1 /bin/bash
 ```
 
-Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (if you only have 1 of that container running)
+Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (if you only have one container of that service running)
 
 ## Scenario: Build srcML for all o.s.'s
 
@@ -96,7 +96,7 @@ cd /srcML-build
 make -j install
 ```
 
-* Change the srcML source code on that o.s.
+* Change the srcML source code on that o.s. Note: Easier to change it on your local machine.
 
 ```bash
 cd /srcML
