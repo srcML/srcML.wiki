@@ -105,6 +105,18 @@ cd /srcML-build
 make -j install
 ```
 
+## Tips and Hints
+
+* When a container is running and you put your local machine to sleep the time may be incorrect in the container. So far, we have not found a single command to change the time of any container (based on o.s. and installed packages). Best is to shut it down and restart the container.
+
+* You can stop a container via Kitematic, or if you start it on the command line via Cntrl-C. A single Cntrl-C takes a while (timeout issues), so go ahead and type it twice. Note that this stops it, and starting it back up will not correct things such as time skew. One command to use is the ```prune``` option:
+
+```bash
+docker system prune
+```
+
+* Docker can take a lot of disk space for images. The ```prune``` command is a good way to keep this under control.
+
 ## ```image``` vs ```build```
 
 The docker-compose.yml files set up containers. These containers are based on o.s. images. There are two ways to refer to the image:
@@ -120,4 +132,3 @@ Eventually we will have standard images at [hub.docker.com](https://hub.docker.c
 ```
 image: srcml/ubuntu_x86_64_base:17.10
 ```
-
