@@ -29,14 +29,12 @@ All of the following scenarios are based on starting in the root directory of th
 cd DockerImages
 ```
 
-These scenarios are based on the ```build``` Dockerfile and docker-compose.yml files. For these, you will need to provide the srcML code that will be built. By default, it looks for a ```~/srcML``` directory for the source code.
+These scenarios are based on the ```build``` Dockerfile and docker-compose.yml files. For these, you will need to provide the srcML code that will be built. By default, it looks for a ```~/srcML``` directory in the host for the source code.
 
 Inside of the container, the following directories are srcML specific:
 
-* /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your home machine. Local changes you make in ~/srcML will be reflected in the docker container
+* /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your host machine. Changes you make in ~/srcML on the host (e.g., trace output) will be reflected in this directory in the docker container
 * /srcML-build - Where the build for srcML takes place
-
-Note: Older versions of develop did an in-source build from the ANTLR *.g files, and the /srcML directory was not automatically updated as you changed source on your own machine.
 
 ## Scenario: Build srcML on an o.s.
 
