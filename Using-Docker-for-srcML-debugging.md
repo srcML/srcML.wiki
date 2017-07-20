@@ -94,14 +94,11 @@ cd /srcML-build
 make -j install
 ```
 
-* Change the srcML source code on that o.s. Note: Easier to change it on your local machine.
+* Try changes to the srcML source code on that o.s.
 
-```bash
-cd /srcML
-# edit away
-cd /srcML-build
-make -j install
-```
+Changes to your local ~/srcML are reflected in the /srcML of your target o.s.
+
+So edit the code on your local machine, then just rebuild srcML.
 
 ## Tips and Hints
 
