@@ -116,14 +116,16 @@ docker system prune
 
 The docker-compose.yml files set up containers. These containers are based on o.s. images. There are two ways to refer to the image:
 
-The preliminary ones are based on the Dockerfile in the git repository, and have to be built on your machine:
+There are standard images at [hub.docker.com](https://hub.docker.com/u/srcml/). These are referred to as:
+
+```
+image: srcml/ubuntu_x86_64_base:17.10
+```
+
+Debugging the build environment is more difficult since the Dockerfile for that build is used. You can always shell into the container and try to install/remove packages. Note that the build environment is based on a Dockerfile
 
 ```
 build: ../../ubuntu/17.10/64bit/base
 ````
 
-Eventually we will have standard images at [hub.docker.com](https://hub.docker.com/u/srcml/). These are referred to as:
-
-```
-image: srcml/ubuntu_x86_64_base:17.10
-```
+Note: These are moving out of the srcML/DockerImages repository, and will only be available in the srcML/Docker repository, via URL or local path.
