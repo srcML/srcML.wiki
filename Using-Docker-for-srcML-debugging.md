@@ -96,9 +96,9 @@ make -j install
 
 * Try changes to the srcML source code on that o.s.
 
-Changes to your local ~/srcML are reflected in the /srcML of your target o.s.
+  Changes to your local ~/srcML are reflected in the /srcML of your target o.s.
 
-So edit the code on your local machine, then just rebuild srcML.
+  So edit the code on your local machine, then just rebuild srcML.
 
 ## Tips and Hints
 
