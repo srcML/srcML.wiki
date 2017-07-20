@@ -36,14 +36,14 @@ Inside of the container, the following directories are srcML specific:
 * /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your host machine. Changes you make in ~/srcML on the host (e.g., trace output) will be reflected in this directory in the docker container
 * /srcML-build - Where the build for srcML takes place
 
-## Scenario: Build srcML on an o.s.
+## Scenario: Build srcML on a Linux distribution.
 
 * Move to the directory of the docker compose build file
 ```bash
 cd compose/build
 ```
 
-* Bring up the container with the o.s. that you want. Note: tab completion is your friend
+* Bring up the container with the Linux distribution that you want. Note: tab completion is your friend
 
 ```bash
 docker-compose up ubuntu_16.04_x86_64
@@ -63,7 +63,7 @@ docker exec -it build_ubuntu_16.04_x86_64_1 /bin/bash
 
 Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (if you only have one container of that service running)
 
-## Scenario: Build srcML for all o.s.'s
+## Scenario: Build srcML in all (supported) Linux distributions
 
 Do as for an individual o.s. above, but use
 
