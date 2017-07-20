@@ -65,13 +65,13 @@ Note that the build docker-compose file appends ```build_``` before the o.s. nam
 
 ## Scenario: Build srcML in all (supported) Linux distributions
 
-Do as for an individual o.s. above, but use
+Do as for an individual Linux distribution above, but use
 
 ```bash
 docker-compose up
 ```
 
-## Scenario: Run srcML on an o.s.
+## Scenario: Run srcML on a Linux distribution
 
 See above for how to get a bash shell into the o.s. of your choice
 
