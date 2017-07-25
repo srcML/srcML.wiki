@@ -1,0 +1,43 @@
+* Install swig. For MacOS:
+
+  ```bash
+  % brew install swig
+  ...
+  % swig -version
+  ```
+
+* Going to have to create some files. 
+
+  Makefile:
+
+  ```make
+  all:
+	swig -Wall -python srcml.i
+	gcc -fPIC -Wall -Wextra -shared srcml_wrap.c -o _srcml.so -L/usr/local/lib/ -lsrcml -I/usr/include/python2.7/ -lpython2.7
+  ```
+
+  srcml.i
+
+  ```txt
+  %module srcml
+
+  %{
+  #include "srcml.h"
+  %}
+
+  %include "srcml.h"
+  ```
+
+  Also going to have to get the srcml.h that you want, e.g.,
+
+  ```bash
+  cp ~/srcML/src/libsrcml/srcml.h .
+  ```
+
+* Now run make
+
+  ```bash
+  $ make
+  swig -Wall -python srcml.i
+  gcc -fPIC -Wall -Wextra -shared srcml_wrap.c -o _srcml.so -L/usr/local/lib/ -lsrcml -I/usr/include/python2.7/ -lpython2.7
+  ```
