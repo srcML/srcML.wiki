@@ -75,4 +75,4 @@
   >>> srcml.srcml("srcml.h.xml", "srcml2.h")
   0
   ```
-  If you look on your directory, you should see srcml.h.xml, and srcml2.h, which is identical to srcml.h
+  If you look on your directory, you should see `srcML.h.xml`, and `srcml2.h`, which is identical to `srcML.h`
