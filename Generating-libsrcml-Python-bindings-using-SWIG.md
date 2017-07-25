@@ -36,6 +36,13 @@
   ```bash
   cp ~/srcML/src/libsrcml/srcml.h .
   ```
+  So at this point you have the following files:
+  ```bash
+  $ ls -1
+  Makefile
+  srcml.h
+  srcml.i
+  ```
 
 * Now run make
 
