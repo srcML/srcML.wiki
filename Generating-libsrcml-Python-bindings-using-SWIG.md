@@ -67,6 +67,7 @@
 
   ```bash
   % python
-  import srcML
+  >>> import srcml
+  >>> srcml.srcml_version_number()
+  9005
   ```
-* Not sure how to use it at this point ...
