@@ -14,6 +14,9 @@
   all:
 	swig -Wall -python srcml.i
 	gcc -fPIC -Wall -Wextra -shared srcml_wrap.c -o _srcml.so -L/usr/local/lib/ -lsrcml -I/usr/include/python2.7/ -lpython2.7
+
+  clean:
+	rm -f srcml_wrap.c _srcml.so srcml.py srcml_wrap.c
   ```
 
   srcml.i
