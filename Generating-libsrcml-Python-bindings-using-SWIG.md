@@ -6,7 +6,7 @@
   % swig -version
   ```
 
-* Going to have to create some files. 
+* Going to have to create some files. These files can be found in a [gist](https://gist.github.com/mlcollard/7c80db54ff8c59469640318c5cdd1ae4)
 
   Makefile:
 
