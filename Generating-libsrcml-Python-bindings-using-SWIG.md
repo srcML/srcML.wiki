@@ -70,4 +70,7 @@
   >>> import srcml
   >>> srcml.srcml_version_number()
   9005
+  >>> srcml.srcml("srcml.h", "srcml.h.xml")
+  0
   ```
+  If you look on your directory, you should see srcml.h.xml, and srcml2.h, which is identical to srcml.h
