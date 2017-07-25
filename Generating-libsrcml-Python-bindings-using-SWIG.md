@@ -63,3 +63,9 @@
   srcml.py
   srcml_wrap.c
   ```
+* Now you can use the libsrcml functions from python
+
+  ```bash
+  % python
+  import srcML
+  ```
