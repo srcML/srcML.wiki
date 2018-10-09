@@ -6,7 +6,7 @@ You will need to install Docker. From [Docker.com](https://www.docker.com) get t
 
 The Docker package provides a Docker engine (whale icon). You can manage this via the command line, or graphically via Kitematic. Recommend that you install Kitematic.
 
-Bash completion is highly recommended as it works for service names. For macOS, follow these [directions](http://blog.alexellis.io/docker-mac-bash-completion/). Note that these directions use the docker completion that is in the Docker.app, and is more complete.
+Bash completion is highly recommended as it works for service names. For macOS, follow these [directions](http://blog.alexellis.io/docker-mac-bash-completion/). Note that these directions use the docker completion that is in the Docker.app, and is more complete. Bash configuration changes described in the directions should be done to a .bash_profile file and not .bashrc on OSX.
 
 ## Command-Line Tools
 
