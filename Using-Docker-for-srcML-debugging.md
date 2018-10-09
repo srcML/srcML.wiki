@@ -31,12 +31,12 @@ cd DockerImages
 
 These scenarios are based on the ```build``` Dockerfile and docker-compose.yml files. For these, you will need to provide the srcML code that will be built. By default, it looks for a ```~/srcML``` directory in the host for the source code.
 
-Inside of the container, the following directories are srcML specific:
+Inside of the docker containers, the following directories are srcML specific:
 
 * /srcML - The source code that is being built. This is a read-only volume that is shared with the ~/srcML directory on your host machine. Changes you make in ~/srcML on the host (e.g., trace output) will be reflected in this directory in the docker container
 * /srcML-build - Where the build for srcML takes place
 
-## Scenario: Build srcML on a Linux distribution.
+## Scenario: Build srcML for a Linux distribution from the current (~/srcML) source
 
 * Move to the directory of the docker compose build file
 ```bash
