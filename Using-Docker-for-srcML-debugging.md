@@ -2,7 +2,7 @@ Docker can be used to debug srcML on any linux platform from a Mac, Windows, or 
 
 ## Docker setup
 
-You will need to install Docker. From [Docker.com](https://www.docker.com) get the [Docker Community Edition](https://www.docker.com/community-edition) for your platform, and install.
+You will need to install Docker. From [Docker.com](https://www.docker.com) get the [Docker Community Edition](https://www.docker.com/community-edition) for your platform, and install. You will need to login with a Docker id, and that can be set up using the app (it will prompt you).
 
 The Docker package provides a Docker engine (whale icon). You can manage this via the command line, or graphically via Kitematic. Recommend that you install Kitematic.
 
