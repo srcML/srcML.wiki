@@ -43,6 +43,8 @@ Inside of the docker containers, the following directories are srcML specific:
 cd compose/build
 ```
 
+### Creating the container
+
 * Bring up the container with the Linux distribution that you want. Note: tab completion is your friend
 
 ```bash
@@ -55,13 +57,14 @@ docker-compose up ubuntu_16.04_x86_64
 -- Removed runtime path from "/usr/local/bin/srcml"
 ```
 
-* Run a bash shell in that container. Again, tab completion is your friend.
+### Working in the container
+* In another shell you can then run a bash shell in the container that you just started. Again, tab completion is your friend.
 
 ```bash
-docker exec -it build_ubuntu_16.04_x86_64_1 /bin/bash
+docker exec -it srcml_debug_ubuntu_16.04_x86_64_1 /bin/bash
 ```
 
-Note that the build docker-compose file appends ```build_``` before the o.s. name, and appends ```_1``` after it (if you only have one container of that service running)
+Note that the build docker-compose file appends ```srcml_debug_``` before the o.s. name (???), and appends ```_1``` after it (if you only have one container of that service running)
 
 ## Scenario: Build srcML in all (supported) Linux distributions
 
