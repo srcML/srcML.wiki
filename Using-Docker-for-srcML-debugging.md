@@ -40,7 +40,7 @@ Inside of the docker containers, the following directories are srcML specific:
 
 * Move to the directory of the docker compose build file
 ```bash
-cd compose/build
+cd srcml_debug
 ```
 
 ### Creating the container
