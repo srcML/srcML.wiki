@@ -254,12 +254,12 @@ void bar() {
 }
 
 // Will NOT match - no close call
-void bar() { 
+void baz() { 
     open("file.txt");
 }
 
 // Will match - CONTAINS does not check for order, only containment
-void bar() { 
+void bin() { 
     close("file.txt");
     open("file.txt");
 }
