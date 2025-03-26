@@ -72,6 +72,13 @@ int $N
 ```
 This pattern will match any integer variable declaration, regardless of the name of the variable.
 
+There are some rules to how to write a logical variable:
+- Logical variables must start with `$`.
+- Logical variables can contain any alphanumeric character.
+- Logical variables CANNOT contain any underscores `_` or dashes `-`.
+- Logical variables are case sensitive. Lowercase characters may be used - however, the style is to stick with all CAPS.
+- A bare `$` is a valid logical variable.
+
 ***
 
 Logical variables can also replace the type in the declaration. The following pattern will match with any variable declaration of any type and name.
@@ -179,7 +186,7 @@ src:function -- srcML Tag
 FIND [source_expr]
 ```
 
-The FIND keyword is a no-op operator that indicates other operators are going to be used in the query. The FIND keyword itself does not perform any operation, but is needed for the usage of other operators, especially the set operations.
+The FIND keyword is a no-op operator that indicates other operators are going to be used in the query. The FIND keyword itself does not perform any operation, but is needed for the usage of other operators, especially the set operations. Note: FIND must be written in all caps. All srcQL reserved words must be written in all caps.
 
 FIND statements are the arguments for the Set operations Unification can only occur within a FIND statement, and will not work at the set operation level.
 
@@ -396,13 +403,15 @@ For example, the following query will select all integer function declarations w
 ```
 FIND int $FNAME(); WHERE COUNT(src:parameter) > 5
 ```
+Note: Count will always perform a complete search (i.e., like XPath's `//` searching). This means a function with only 3 parameters, but contains a nested function that has 2 parameters, will match with the above query.
 
 ## WITH
 ```
 FIND [source_expr] WITH [attribute]
 FIND [source_expr] WITH [attribute] = [value]
+FIND [source_expr] WITH [attribute] ~= [value]
 ```
-The WITH keyword allows for attribute specification on the immediate preceding source code expression. If just an attribute is specified, any element with the tag will be selected. If an attribute and a value is specified, only elements with the attribute set to the value will be selected.
+The WITH keyword allows for attribute specification on the immediate preceding source code expression. If just an attribute is specified, any element with the tag will be selected. If an attribute is matched with a value using an equals `=`, only elements with the attribute set to the value will be selected. If an attribute is matched with a value using a tilde-equals `~=`, only elements with an attribute that contain the value as a word will be selected. This mirrors CSS behavior, where different values are space-separated within an attribute.
 
 The WITH keyword allows for attribute selection on source code patterns, and are redundant for other source code expressions, as attributes and their values can be specified in XPath
 
@@ -413,6 +422,18 @@ FIND $TYPE $NAME() {} WITH st:stereotype
 The follow query will locate all functions which have been stereotyped as a pure get:
 ```cpp
 FIND $TYPE $NAME() {} WITH st:stereotype = get
+```
+The follow query will locate all functions which have been stereotyped as a pure get set:
+```cpp
+FIND $TYPE $NAME() {} WITH st:stereotype = get set
+```
+The follow query will locate all functions which have been stereotyped as a get, but could also have other stereotypes:
+```cpp
+FIND $TYPE $NAME() {} WITH st:stereotype ~= get
+```
+The follow query will locate all functions which have been stereotyped as a property, and a factory (and possibly others):
+```cpp
+FIND $TYPE $NAME() {} WITH st:stereotype ~= property WITH st:stereotype ~= factory
 ```
 
 ## FROM
