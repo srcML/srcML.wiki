@@ -9,7 +9,7 @@ Most things on this page are a current work in progress. srcQL is currently in b
 A source code expression is an expression used by srcQL to specify what syntactic or semantic structure the query should search for.
 
 ## Source Code Patterns
-A source code pattern (previously referred to as srcPat) is a small fragment of source code that is used to search for matches within the target source code. Source code patterns use the syntax of the language of the source code that the query is being ran on. For example, the following C++ pattern will match with any `int x` that is found within the target source code.
+A source code pattern is a small fragment of source code that is used to search for matches within the target source code. Source code patterns use the syntax of the language of the source code that the query is being ran on. For example, the following C++ pattern will match with any `int x` that is found within the target source code.
 ```cpp
 int x
 ```
