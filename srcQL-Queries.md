@@ -188,11 +188,11 @@ FIND [source_expr]
 
 The FIND keyword is a no-op operator that indicates other operators are going to be used in the query. The FIND keyword itself does not perform any operation, but is needed for the usage of other operators, especially the set operations. Note: FIND must be written in all caps. All srcQL reserved words must be written in all caps.
 
-FIND statements are the arguments for the Set operations Unification can only occur within a FIND statement, and will not work at the set operation level.
-
 The source code expression next to the FIND keyword is known as the "context" of the FIND statement, and is important for the order of operations when using operations.
 
-Both `[source_expr]` and `FIND [source_expr]` are equivalent srcQL queries - however, any further operations cannot be used on the former.
+`[source_expr]` and `FIND [source_expr]` are equivalent srcQL queries - however, further operations cannot be used on the former.
+
+Unification can only occur within a FIND statement. This means that logical variables are local to FIND statements, and the same logical variable used across different FIND statements will not unify.
 
 ## Source Expression Specifiers
 srcQL will try to auto-determine the type of a source code expression. However, the type can be explicitly set by adding a source code specifier before hand.
